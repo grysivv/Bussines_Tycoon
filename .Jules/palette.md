@@ -1,3 +1,3 @@
-## 2024-11-20 - Windows Forms Accessibility Standards
-**Learning:** WinForms does not use web-based ARIA attributes (like `aria-label`). Instead, screen readers and accessibility tools rely on the `AccessibleName` property, while sighted users benefit from the `ToolTip` component for icon-only interactive elements.
-**Action:** Always set both `AccessibleName` and add a `ToolTip` (using `_toolTip.SetToolTip()`) for any icon-only `Button` or control in Windows Forms applications to ensure both full accessibility and a good UX.
+## 2026-07-04 - Accessible Names for WinForms Custom Controls
+**Learning:** In Windows Forms applications, setting the `ToolTip` property does not automatically provide accessibility text for screen readers (unlike web ARIA labels). Custom-painted buttons and icon-only buttons need their `AccessibleName` property explicitly set to be readable by screen readers.
+**Action:** When adding tooltips to icon-only controls, always set `AccessibleName` simultaneously. Standardize this via a shared extension method.

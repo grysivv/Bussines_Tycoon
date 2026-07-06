@@ -163,6 +163,7 @@ namespace Conglomerate.UI
         {
             Button btn = new Button();
             btn.Size = new Size(68, 62);
+            btn.AccessibleName = label;
             btn.FlatStyle = FlatStyle.Flat;
             btn.FlatAppearance.BorderSize = 1;
             btn.FlatAppearance.BorderColor = BorderColor;

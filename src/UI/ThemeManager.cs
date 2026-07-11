@@ -169,6 +169,7 @@ namespace Conglomerate.UI
             btn.BackColor = ToolbarBackground;
             btn.ForeColor = TextColor;
             btn.Cursor = Cursors.Hand;
+            btn.AccessibleName = label;
             btn.Tag = false; // stan: nieaktywny
 
             // Tekst: ikona + nowa linia + etykieta (własny Paint)

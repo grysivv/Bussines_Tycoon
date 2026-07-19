@@ -169,6 +169,7 @@ namespace Conglomerate.UI
             btn.BackColor = ToolbarBackground;
             btn.ForeColor = TextColor;
             btn.Cursor = Cursors.Hand;
+            btn.AccessibleName = label;
             btn.Tag = false; // stan: nieaktywny
 
             // Tekst: ikona + nowa linia + etykieta (własny Paint)
@@ -202,10 +203,19 @@ namespace Conglomerate.UI
                 // Ramka
                 using var pen = new Pen(active ? BorderColor : SeparatorColor, 1);
                 e.Graphics.DrawRectangle(pen, 0, 0, b.Width - 1, b.Height - 1);
+
+                // Focus indicator
+                if (b.Focused)
+                {
+                    using var focusPen = new Pen(GoldColor, 1) { DashStyle = DashStyle.Dash };
+                    e.Graphics.DrawRectangle(focusPen, 2, 2, b.Width - 5, b.Height - 5);
+                }
             };
 
             btn.MouseEnter += (s, e) => { ((Button)s).BackColor = HeaderBackground; ((Button)s).Invalidate(); };
             btn.MouseLeave += (s, e) => { ((Button)s).BackColor = (bool)(((Button)s).Tag) ? HeaderBackground : ToolbarBackground; ((Button)s).Invalidate(); };
+            btn.GotFocus += (s, e) => ((Button)s).Invalidate();
+            btn.LostFocus += (s, e) => ((Button)s).Invalidate();
 
             return btn;
         }
